@@ -204,6 +204,12 @@ public class AdminController {
         return ResponseEntity.ok(scheduleService.getScheduleByStaff(staffId));
     }
 
+    @GetMapping("/schedule")
+    @Operation(summary = "Get all schedule settings")
+    public ResponseEntity<List<ScheduleDto>> getAllSchedule() {
+        return ResponseEntity.ok(scheduleService.getAllSchedule());
+    }
+
     @PostMapping("/schedule")
     @Operation(summary = "Create or update a schedule entry")
     public ResponseEntity<ScheduleDto> createOrUpdateSchedule(@RequestBody ScheduleDto dto) {

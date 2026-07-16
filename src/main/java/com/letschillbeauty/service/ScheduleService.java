@@ -24,6 +24,13 @@ public class ScheduleService {
         this.staffRepository = staffRepository;
     }
 
+    @Transactional(readOnly = true)
+    public List<ScheduleDto> getAllSchedule() {
+        return scheduleSettingRepository.findAll().stream()
+                .map(this::toDto)
+                .collect(Collectors.toList());
+    }
+
     public List<ScheduleDto> getScheduleByStaff(Long staffId) {
         return scheduleSettingRepository.findByStaffId(staffId).stream()
                 .map(this::toDto)
