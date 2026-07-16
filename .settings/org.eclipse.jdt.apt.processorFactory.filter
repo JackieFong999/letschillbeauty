@@ -1,0 +1,4 @@
+# MapStruct annotation processor
+com/mapstruct/processor/MapStructProcessingLanguage=com.mapstruct.processor.MapStructProcessingLanguage
+# Lombok annotation processor  
+lombok/lombok/lombok.core.AnnotationProcessor=lombok.core.AnnotationProcessor

@@ -1,0 +1,22 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/salondb2
+    username: postgres
+    password: postgres
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+app:
+  jwt:
+    secret: YTk3ZmI0YzNkZTVmNmI3OGExYjJjM2Q0ZTVmNmI3OGExYjJjM2Q0ZTVmNmI3OGExYjJjM2Q0ZTVmNmI3OA==
+    expiration-ms: 86400000
+  cors:
+    allowed-origins: http://localhost:5173
+
+logging:
+  level:
+    com.letschillbeauty: DEBUG

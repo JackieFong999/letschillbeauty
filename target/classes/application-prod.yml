@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/salondb2
+    username: postgres
+    password: ${DB_PASSWORD:postgres}
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+app:
+  jwt:
+    secret: ${JWT_SECRET}
+    expiration-ms: 86400000
+  cors:
+    allowed-origins: ${CORS_ORIGINS:https://admin.letschillbeauty.com}
+
+logging:
+  level:
+    com.letschillbeauty: WARN
+    org.springframework.security: WARN

@@ -1,0 +1,53 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: letschillbeauty
+  profiles:
+    active: dev
+  datasource:
+    url: jdbc:postgresql://localhost:5432/salondb2
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 5
+      idle-timeout: 300000
+      connection-timeout: 20000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+
+app:
+  jwt:
+    secret: YTk3ZmI0YzNkZTVmNmI3OGExYjJjM2Q0ZTVmNmI3OGExYjJjM2Q0ZTVmNmI3OGExYjJjM2Q0ZTVmNmI3OA==
+    expiration-ms: 86400000
+  cors:
+    allowed-origins: http://localhost:5173
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operations-sorter: method
+
+logging:
+  level:
+    com.letschillbeauty: DEBUG
+    org.springframework.security: INFO
+    org.hibernate.SQL: WARN
