@@ -25,11 +25,13 @@ public class AdminController {
     private final ScheduleService scheduleService;
     private final NoteService noteService;
     private final AnalyticsService analyticsService;
+    private final ReviewService reviewService;
 
     public AdminController(CustomerService customerService, BookingService bookingService,
                            BranchService branchService, ServiceService serviceService,
                            StaffService staffService, ScheduleService scheduleService,
-                           NoteService noteService, AnalyticsService analyticsService) {
+                           NoteService noteService, AnalyticsService analyticsService,
+                           ReviewService reviewService) {
         this.customerService = customerService;
         this.bookingService = bookingService;
         this.branchService = branchService;
@@ -38,6 +40,7 @@ public class AdminController {
         this.scheduleService = scheduleService;
         this.noteService = noteService;
         this.analyticsService = analyticsService;
+        this.reviewService = reviewService;
     }
 
     // -- Customers --
@@ -261,6 +264,14 @@ public class AdminController {
     public ResponseEntity<java.util.List<AnalyticsService.RevenueData>> getRevenue(
             @RequestParam(defaultValue = "2026") int year) {
         return ResponseEntity.ok(analyticsService.getMonthlyRevenue(year));
+    }
+
+    // -- Reviews --
+
+    @GetMapping("/reviews")
+    @Operation(summary = "Get all reviews")
+    public ResponseEntity<List<ReviewDto>> getAllReviews() {
+        return ResponseEntity.ok(reviewService.getAllReviews());
     }
 
     // -- Internal DTO for notes --

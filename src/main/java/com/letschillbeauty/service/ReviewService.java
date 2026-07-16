@@ -33,6 +33,20 @@ public class ReviewService {
                 .collect(Collectors.toList());
     }
 
+    @Transactional(readOnly = true)
+    public List<ReviewDto> getAllReviews() {
+        return reviewRepository.findAll().stream()
+                .map(this::toDto)
+                .collect(Collectors.toList());
+    }
+
+    @Transactional
+    public void deleteReview(Long reviewId) {
+        Review review = reviewRepository.findById(reviewId)
+                .orElseThrow(() -> new ResourceNotFoundException("Review", "id", reviewId));
+        reviewRepository.delete(review);
+    }
+
     public Double getAverageRatingForStaff(Long staffId) {
         Double avg = reviewRepository.findAverageRatingByStaffId(staffId);
         return avg != null ? avg : 0.0;
