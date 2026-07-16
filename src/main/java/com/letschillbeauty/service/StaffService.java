@@ -24,6 +24,7 @@ public class StaffService {
         this.branchRepository = branchRepository;
     }
 
+    @Transactional(readOnly = true)
     public List<StaffDto> getAllActiveStaff() {
         return staffRepository.findAll().stream()
                 .filter(Staff::getIsActive)

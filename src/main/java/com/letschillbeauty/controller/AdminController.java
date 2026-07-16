@@ -171,6 +171,12 @@ public class AdminController {
         return ResponseEntity.ok(staffService.getStaffByBranch(branchId));
     }
 
+    @GetMapping("/staff")
+    @Operation(summary = "Get all active staff")
+    public ResponseEntity<List<StaffDto>> getAllStaff() {
+        return ResponseEntity.ok(staffService.getAllActiveStaff());
+    }
+
     @PostMapping("/staff")
     @Operation(summary = "Create a staff member")
     public ResponseEntity<StaffDto> createStaff(@RequestBody StaffDto dto) {
