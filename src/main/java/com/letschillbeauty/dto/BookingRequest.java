@@ -1,13 +1,12 @@
 package com.letschillbeauty.dto;
 
-import jakarta.validation.constraints.Future;
+import jakarta.validation.constraints.FutureOrPresent;
 import jakarta.validation.constraints.NotNull;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
 public class BookingRequest {
 
-    @NotNull
     private Long staffId;
 
     @NotNull
@@ -17,7 +16,7 @@ public class BookingRequest {
     private Long branchId;
 
     @NotNull
-    @Future
+    @FutureOrPresent
     private LocalDate bookingDate;
 
     @NotNull

@@ -201,22 +201,31 @@ public class AdminController {
 
     // -- Schedule --
 
-    @GetMapping("/staff/{staffId}/schedule")
-    @Operation(summary = "Get schedule for a staff member")
-    public ResponseEntity<List<ScheduleDto>> getSchedule(@PathVariable Long staffId) {
-        return ResponseEntity.ok(scheduleService.getScheduleByStaff(staffId));
+    @GetMapping("/branches/{branchId}/schedule")
+    @Operation(summary = "Get schedule for a branch")
+    public ResponseEntity<List<ScheduleDto>> getBranchSchedule(@PathVariable Long branchId) {
+        return ResponseEntity.ok(scheduleService.getScheduleByBranch(branchId));
     }
 
     @GetMapping("/schedule")
-    @Operation(summary = "Get all schedule settings")
-    public ResponseEntity<List<ScheduleDto>> getAllSchedule() {
+    @Operation(summary = "Get all schedule settings, optionally filtered by branch")
+    public ResponseEntity<List<ScheduleDto>> getAllSchedule(@RequestParam(required = false) Long branchId) {
+        if (branchId != null) {
+            return ResponseEntity.ok(scheduleService.getScheduleByBranch(branchId));
+        }
         return ResponseEntity.ok(scheduleService.getAllSchedule());
     }
 
     @PostMapping("/schedule")
-    @Operation(summary = "Create or update a schedule entry")
-    public ResponseEntity<ScheduleDto> createOrUpdateSchedule(@RequestBody ScheduleDto dto) {
+    @Operation(summary = "Create a schedule entry")
+    public ResponseEntity<ScheduleDto> createSchedule(@RequestBody ScheduleDto dto) {
         return new ResponseEntity<>(scheduleService.createOrUpdateSchedule(dto), HttpStatus.CREATED);
+    }
+
+    @PutMapping("/schedule/{id}")
+    @Operation(summary = "Update a schedule entry")
+    public ResponseEntity<ScheduleDto> updateSchedule(@PathVariable Long id, @RequestBody ScheduleDto dto) {
+        return ResponseEntity.ok(scheduleService.updateSchedule(id, dto));
     }
 
     @DeleteMapping("/schedule/{id}")

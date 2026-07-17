@@ -10,9 +10,7 @@ import java.util.Optional;
 @Repository
 public interface ScheduleSettingRepository extends JpaRepository<ScheduleSetting, Long> {
 
-    List<ScheduleSetting> findByStaffId(Long staffId);
+    List<ScheduleSetting> findByBranchId(Long branchId);
 
-    List<ScheduleSetting> findByStaffIdAndIsAvailableTrue(Long staffId);
-
-    Optional<ScheduleSetting> findByStaffIdAndDayOfWeek(Long staffId, String dayOfWeek);
+    Optional<ScheduleSetting> findByBranchIdAndDayOfWeek(Long branchId, Integer dayOfWeek);
 }

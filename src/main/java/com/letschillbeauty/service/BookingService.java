@@ -42,17 +42,26 @@ public class BookingService {
 
     @Transactional
     public BookingResponse createBooking(User customer, BookingRequest request) {
-        Staff staff = staffRepository.findById(request.getStaffId())
-                .orElseThrow(() -> new ResourceNotFoundException("Staff", "id", request.getStaffId()));
-
         SalonService service = salonServiceRepository.findById(request.getServiceId())
                 .orElseThrow(() -> new ResourceNotFoundException("Service", "id", request.getServiceId()));
 
         Branch branch = branchRepository.findById(request.getBranchId())
                 .orElseThrow(() -> new ResourceNotFoundException("Branch", "id", request.getBranchId()));
 
-        if (!staff.getBranch().getId().equals(branch.getId())) {
-            throw new BadRequestException("Staff member does not belong to the selected branch");
+        Staff staff;
+        if (request.getStaffId() != null) {
+            staff = staffRepository.findById(request.getStaffId())
+                    .orElseThrow(() -> new ResourceNotFoundException("Staff", "id", request.getStaffId()));
+            if (!staff.getBranch().getId().equals(branch.getId())) {
+                throw new BadRequestException("Staff member does not belong to the selected branch");
+            }
+        } else {
+            // Auto-assign first available active staff in the branch
+            List<Staff> availableStaff = staffRepository.findByBranchIdAndIsActiveTrue(branch.getId());
+            if (availableStaff.isEmpty()) {
+                throw new BadRequestException("No staff available at the selected branch");
+            }
+            staff = availableStaff.get(0);
         }
 
         if (!service.getBranch().getId().equals(branch.getId())) {
@@ -85,6 +94,7 @@ public class BookingService {
         return bookingMapper.toResponse(booking);
     }
 
+    @Transactional(readOnly = true)
     public PagedResponse<BookingResponse> getMyBookings(User customer, int page, int size) {
         Page<Booking> bookingPage = bookingRepository.findByCustomerId(
                 customer.getId(), PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "bookingDate")));
@@ -117,6 +127,7 @@ public class BookingService {
 
     // Admin methods
 
+    @Transactional(readOnly = true)
     public PagedResponse<BookingResponse> getAllBookings(int page, int size) {
         Page<Booking> bookingPage = bookingRepository.findAll(
                 PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "bookingDate")));
@@ -155,6 +166,7 @@ public class BookingService {
 
     // Staff methods
 
+    @Transactional(readOnly = true)
     public PagedResponse<BookingResponse> getStaffBookings(Long staffId, int page, int size) {
         Page<Booking> bookingPage = bookingRepository.findByStaffId(
                 staffId, PageRequest.of(page, size, Sort.by(Sort.Direction.DESC, "bookingDate")));

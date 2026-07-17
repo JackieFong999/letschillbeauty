@@ -2,6 +2,7 @@ package com.letschillbeauty.controller;
 
 import com.letschillbeauty.dto.BranchDto;
 import com.letschillbeauty.dto.ReviewDto;
+import com.letschillbeauty.dto.ScheduleDto;
 import com.letschillbeauty.dto.ServiceDto;
 import com.letschillbeauty.dto.StaffDto;
 import com.letschillbeauty.service.BranchService;
@@ -94,6 +95,12 @@ public class PublicController {
     @Operation(summary = "Get reviews for a staff member")
     public ResponseEntity<List<ReviewDto>> getStaffReviews(@PathVariable Long staffId) {
         return ResponseEntity.ok(reviewService.getReviewsByStaff(staffId));
+    }
+
+    @GetMapping("/branches/{branchId}/schedule")
+    @Operation(summary = "Get schedule for a branch")
+    public ResponseEntity<List<ScheduleDto>> getBranchSchedule(@PathVariable Long branchId) {
+        return ResponseEntity.ok(scheduleService.getScheduleByBranch(branchId));
     }
 
     @GetMapping("/staff/{staffId}/rating")
