@@ -2,6 +2,8 @@ package com.letschillbeauty.entity;
 
 import jakarta.persistence.*;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "staff")
@@ -30,6 +32,14 @@ public class Staff {
 
     @Column(name = "is_active")
     private Boolean isActive;
+
+    @ManyToMany(fetch = FetchType.LAZY)
+    @JoinTable(
+        name = "staff_service",
+        joinColumns = @JoinColumn(name = "staff_id"),
+        inverseJoinColumns = @JoinColumn(name = "service_id")
+    )
+    private List<SalonService> services = new ArrayList<>();
 
     @Column(name = "created_date")
     private LocalDateTime createdDate;
@@ -107,6 +117,9 @@ public class Staff {
     public void setBio(String bio) { this.bio = bio; }
     public Boolean getIsActive() { return isActive; }
     public void setIsActive(Boolean isActive) { this.isActive = isActive; }
+
+    public List<SalonService> getServices() { return services; }
+    public void setServices(List<SalonService> services) { this.services = services; }
     public LocalDateTime getCreatedDate() { return createdDate; }
     public void setCreatedDate(LocalDateTime createdDate) { this.createdDate = createdDate; }
     public LocalDateTime getLastModifiedDate() { return lastModifiedDate; }

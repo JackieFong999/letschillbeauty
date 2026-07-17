@@ -12,6 +12,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.ArrayList;
 
 @Service
 public class StaffService {
@@ -96,6 +97,11 @@ public class StaffService {
         dto.setTitle(staff.getTitle());
         dto.setBio(staff.getBio());
         dto.setIsActive(staff.getIsActive());
+        dto.setServices(
+            staff.getServices() != null
+                ? staff.getServices().stream().map(s -> s.getId()).collect(Collectors.toList())
+                : new ArrayList<>()
+        );
         return dto;
     }
 }

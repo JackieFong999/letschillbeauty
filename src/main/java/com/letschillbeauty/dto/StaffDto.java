@@ -1,5 +1,8 @@
 package com.letschillbeauty.dto;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class StaffDto {
 
     private Long id;
@@ -11,12 +14,14 @@ public class StaffDto {
     private String title;
     private String bio;
     private Boolean isActive;
+    private List<Long> services = new ArrayList<>();
 
     public StaffDto() {
     }
 
     public StaffDto(Long id, Long branchId, String branchName, Long userId,
-                    String userName, String name, String title, String bio, Boolean isActive) {
+                    String userName, String name, String title, String bio, Boolean isActive,
+                    List<Long> services) {
         this.id = id;
         this.branchId = branchId;
         this.branchName = branchName;
@@ -26,6 +31,7 @@ public class StaffDto {
         this.title = title;
         this.bio = bio;
         this.isActive = isActive;
+        this.services = services;
     }
 
     public static Builder builder() {
@@ -42,6 +48,7 @@ public class StaffDto {
         private String title;
         private String bio;
         private Boolean isActive;
+        private List<Long> services = new ArrayList<>();
 
         Builder() {}
 
@@ -54,10 +61,11 @@ public class StaffDto {
         public Builder title(String title) { this.title = title; return this; }
         public Builder bio(String bio) { this.bio = bio; return this; }
         public Builder isActive(Boolean isActive) { this.isActive = isActive; return this; }
+        public Builder services(List<Long> services) { this.services = services; return this; }
 
         public StaffDto build() {
             return new StaffDto(id, branchId, branchName, userId, userName,
-                    name, title, bio, isActive);
+                    name, title, bio, isActive, services);
         }
     }
 
@@ -79,4 +87,6 @@ public class StaffDto {
     public void setBio(String bio) { this.bio = bio; }
     public Boolean getIsActive() { return isActive; }
     public void setIsActive(Boolean isActive) { this.isActive = isActive; }
+    public List<Long> getServices() { return services; }
+    public void setServices(List<Long> services) { this.services = services; }
 }
